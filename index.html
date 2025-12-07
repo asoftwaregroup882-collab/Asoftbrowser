@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browser Details App</title>
+    <style>
+        body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        .info-box { background: #e3f2fd; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 5px solid #2196f3; }
+        .label { font-weight: bold; color: #555; }
+        .value { color: #222; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 10px; }
+        button:hover { background: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌐 My Browser Details</h1>
+        <div id="browserInfo"></div>
+        <button onclick="refreshData()">🔄 Refresh</button>
+        <button onclick="copyData()">📋 Copy Details</button>
+    </div>
+
+    <script>
+        // Browser ka data collect karna
+        function getBrowserData() {
+            const data = [
+                {label: "Browser Name", value: navigator.userAgent},
+                {label: "Platform", value: navigator.platform},
+                {label: "Language", value: navigator.language},
+                {label: "Screen Size", value: window.screen.width + "x" + window.screen.height},
+                {label: "Online Status", value: navigator.onLine ? "Online ✅" : "Offline ❌"},
+                {label: "Cookies Enabled", value: navigator.cookieEnabled ? "Yes ✅" : "No ❌"},
+                {label: "Java Enabled", value: navigator.javaEnabled ? "Yes ✅" : "No ❌"},
+                {label: "Timezone", value: Intl.DateTimeFormat().resolvedOptions().timeZone}
+            ];
+            return data;
+        }
+
+        // Data show karna
+        function showBrowserData() {
+            const container = document.getElementById('browserInfo');
+            const data = getBrowserData();
+            
+            let html = '';
+            data.forEach(item => {
+                html += `
+                <div class="info-box">
+                    <div class="label">${item.label}:</div>
+                    <div class="value">${item.value}</div>
+                </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        // Refresh button function
+        function refreshData() {
+            showBrowserData();
+            alert("Data refreshed!");
+        }
+
+        // Copy button function
+        function copyData() {
+            const data = getBrowserData();
+            let text = "Browser Details:\n\n";
+            data.forEach(item => {
+                text += `${item.label}: ${item.value}\n`;
+            });
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard!");
+            });
+        }
+
+        // Page load hone par data show karo
+        window.onload = showBrowserData;
+    </script>
+</body>
+</html>
